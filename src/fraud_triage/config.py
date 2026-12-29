@@ -29,3 +29,31 @@ FEATURES = CATEGORICAL_FEATURES + NUMERIC_FEATURES
 SUBGROUP_COLUMNS = ["insured_sex", "age"]
 
 UNKNOWN = "Unknown"
+
+# The two features used by the simple rule and by the smallest ablation.
+RULE_FEATURES = ["incident_severity", "insured_hobbies"]
+
+# Neural network training.
+EPOCHS = 35
+BATCH_SIZE = 32
+EPOCH_CHECK = [20, 35, 50]
+
+# Repeated stratified cross-validation, on the training set only.
+CV_FOLDS = 5
+CV_REPEATS = 5
+
+# Assumption, not a figure from an insurer: one missed fraud costs as much as this many
+# false alarms. The other ratios are used for the sensitivity analysis.
+COST_RATIO = 5
+COST_RATIOS = [3, 5, 10]
+
+BOOTSTRAP_SAMPLES = 2000
+# Random 80/20 splits used to check how typical the fixed test set is.
+RANDOM_SPLITS = 300
+
+MODELS_DIR = PROJECT_ROOT / "models"
+REPORTS_DIR = PROJECT_ROOT / "reports"
+FIGURES_DIR = REPORTS_DIR / "figures"
+OOF_PATH = REPORTS_DIR / "oof_predictions.parquet"
+CV_RESULTS_PATH = REPORTS_DIR / "cv_results.json"
+TEST_RESULTS_PATH = REPORTS_DIR / "test_results.json"

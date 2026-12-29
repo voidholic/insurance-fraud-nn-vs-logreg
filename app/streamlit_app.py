@@ -267,7 +267,8 @@ def main() -> None:
     show_metrics(cv, test)
     st.caption(
         "Educational project on a public sample dataset. Do not use it to reject claims: hobby "
-        "is probably an artifact of this dataset and would be unfair in real use."
+        "is probably an artifact of this dataset and would be unfair in real use. "
+        "[Source code](https://github.com/voidholic/insurance-fraud-triage)"
     )
 
 

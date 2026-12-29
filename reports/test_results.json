@@ -1,0 +1,287 @@
+{
+  "settings": {
+    "claims": 200,
+    "frauds": 49,
+    "bootstrap_samples": 2000,
+    "cost_ratio": 5
+  },
+  "models": {
+    "rule": {
+      "threshold": 0.34,
+      "pr_auc": {
+        "value": 0.5805,
+        "ci": [
+          0.4965,
+          0.6794
+        ]
+      },
+      "roc_auc": {
+        "value": 0.8491,
+        "ci": [
+          0.7944,
+          0.9029
+        ]
+      },
+      "brier": {
+        "value": 0.1097,
+        "ci": [
+          0.0847,
+          0.1359
+        ]
+      },
+      "recall": {
+        "value": 0.8571,
+        "ci": [
+          0.7551,
+          0.9388
+        ]
+      },
+      "precision": {
+        "value": 0.6364,
+        "ci": [
+          0.5569,
+          0.7288
+        ]
+      },
+      "f1": {
+        "value": 0.7304,
+        "ci": [
+          0.6562,
+          0.807
+        ]
+      },
+      "flagged_share": {
+        "value": 0.33,
+        "ci": [
+          0.28,
+          0.38
+        ]
+      },
+      "cost_per_claim": {
+        "value": 0.295,
+        "ci": [
+          0.1799,
+          0.425
+        ]
+      }
+    },
+    "logreg": {
+      "threshold": 0.24,
+      "pr_auc": {
+        "value": 0.5534,
+        "ci": [
+          0.464,
+          0.6965
+        ]
+      },
+      "roc_auc": {
+        "value": 0.8459,
+        "ci": [
+          0.7797,
+          0.9032
+        ]
+      },
+      "brier": {
+        "value": 0.1293,
+        "ci": [
+          0.1018,
+          0.1603
+        ]
+      },
+      "recall": {
+        "value": 0.8571,
+        "ci": [
+          0.7551,
+          0.9388
+        ]
+      },
+      "precision": {
+        "value": 0.6364,
+        "ci": [
+          0.5556,
+          0.7321
+        ]
+      },
+      "f1": {
+        "value": 0.7304,
+        "ci": [
+          0.6552,
+          0.8038
+        ]
+      },
+      "flagged_share": {
+        "value": 0.33,
+        "ci": [
+          0.28,
+          0.38
+        ]
+      },
+      "cost_per_claim": {
+        "value": 0.295,
+        "ci": [
+          0.18,
+          0.425
+        ]
+      }
+    },
+    "network": {
+      "threshold": 0.12,
+      "pr_auc": {
+        "value": 0.5737,
+        "ci": [
+          0.479,
+          0.7125
+        ]
+      },
+      "roc_auc": {
+        "value": 0.8532,
+        "ci": [
+          0.7928,
+          0.9055
+        ]
+      },
+      "brier": {
+        "value": 0.1293,
+        "ci": [
+          0.1009,
+          0.1595
+        ]
+      },
+      "recall": {
+        "value": 0.8776,
+        "ci": [
+          0.7755,
+          0.9592
+        ]
+      },
+      "precision": {
+        "value": 0.5375,
+        "ci": [
+          0.4743,
+          0.6164
+        ]
+      },
+      "f1": {
+        "value": 0.6667,
+        "ci": [
+          0.5985,
+          0.736
+        ]
+      },
+      "flagged_share": {
+        "value": 0.4,
+        "ci": [
+          0.345,
+          0.455
+        ]
+      },
+      "cost_per_claim": {
+        "value": 0.335,
+        "ci": [
+          0.225,
+          0.46
+        ]
+      }
+    }
+  },
+  "differences": {
+    "network - logreg": {
+      "pr_auc": {
+        "value": 0.0204,
+        "ci": [
+          -0.0313,
+          0.0741
+        ]
+      },
+      "brier": {
+        "value": 0.0,
+        "ci": [
+          -0.0106,
+          0.0108
+        ]
+      },
+      "f1": {
+        "value": -0.0638,
+        "ci": [
+          -0.1099,
+          -0.0204
+        ]
+      },
+      "cost_per_claim": {
+        "value": 0.04,
+        "ci": [
+          -0.025,
+          0.095
+        ]
+      }
+    },
+    "logreg - rule": {
+      "pr_auc": {
+        "value": -0.0271,
+        "ci": [
+          -0.0826,
+          0.0728
+        ]
+      },
+      "brier": {
+        "value": 0.0196,
+        "ci": [
+          0.0041,
+          0.0366
+        ]
+      },
+      "f1": {
+        "value": 0.0,
+        "ci": [
+          -0.0186,
+          0.0186
+        ]
+      },
+      "cost_per_claim": {
+        "value": 0.0,
+        "ci": [
+          -0.015,
+          0.015
+        ]
+      }
+    }
+  },
+  "course_reference": {
+    "logreg": {
+      "pr_auc": 0.5728,
+      "roc_auc": 0.8542,
+      "brier": 0.1375,
+      "recall": 0.8571,
+      "precision": 0.6364,
+      "f1": 0.7304,
+      "flagged_share": 0.33,
+      "cost_per_claim": 0.295
+    },
+    "network": {
+      "pr_auc": 0.5608,
+      "roc_auc": 0.8434,
+      "brier": 0.1433,
+      "recall": 0.8163,
+      "precision": 0.6154,
+      "f1": 0.7018,
+      "flagged_share": 0.325,
+      "cost_per_claim": 0.35
+    }
+  },
+  "split_sensitivity": {
+    "rule": {
+      "random_splits": 300,
+      "pr_auc_mean": 0.606,
+      "pr_auc_sd": 0.0416,
+      "fixed_split_pr_auc": 0.5805,
+      "share_of_splits_at_or_below_fixed": 0.2833
+    },
+    "logreg": {
+      "random_splits": 300,
+      "pr_auc_mean": 0.6574,
+      "pr_auc_sd": 0.061,
+      "fixed_split_pr_auc": 0.5534,
+      "share_of_splits_at_or_below_fixed": 0.0167
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "features": [
+    "incident_severity",
+    "insured_hobbies",
+    "incident_type",
+    "collision_type",
+    "property_damage",
+    "police_report_available",
+    "total_claim_amount",
+    "witnesses",
+    "bodily_injuries",
+    "number_of_vehicles_involved"
+  ],
+  "epochs": 35,
+  "cost_ratio": 5,
+  "thresholds": {
+    "rule": 0.34,
+    "logreg": 0.24,
+    "network": 0.12
+  },
+  "rule": {
+    "high_risk": {
+      "incident_severity": [
+        "Major Damage"
+      ],
+      "insured_hobbies": [
+        "chess",
+        "cross-fit"
+      ]
+    },
+    "fraud_rates": [
+      0.0397,
+      0.6531
+    ]
+  }
+}

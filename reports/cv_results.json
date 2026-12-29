@@ -1,0 +1,1325 @@
+{
+  "settings": {
+    "claims": 800,
+    "folds": 5,
+    "repeats": 5,
+    "seed": 42,
+    "cost_ratio": 5
+  },
+  "models": {
+    "dummy": {
+      "threshold": {
+        "mean": 0.13,
+        "sd": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.2475,
+        "sd": 0.0031
+      },
+      "roc_auc": {
+        "mean": 0.5,
+        "sd": 0.0
+      },
+      "brier": {
+        "mean": 0.1862,
+        "sd": 0.0016
+      },
+      "recall": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "precision": {
+        "mean": 0.2475,
+        "sd": 0.0031
+      },
+      "f1": {
+        "mean": 0.3968,
+        "sd": 0.004
+      },
+      "flagged_share": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "cost_per_claim": {
+        "mean": 0.7525,
+        "sd": 0.0031
+      },
+      "mean_predicted": 0.2475,
+      "fraud_rate": 0.2475
+    },
+    "logreg": {
+      "threshold": {
+        "mean": 0.2364,
+        "sd": 0.0309
+      },
+      "pr_auc": {
+        "mean": 0.7197,
+        "sd": 0.0527
+      },
+      "roc_auc": {
+        "mean": 0.8891,
+        "sd": 0.0278
+      },
+      "brier": {
+        "mean": 0.103,
+        "sd": 0.0092
+      },
+      "recall": {
+        "mean": 0.889,
+        "sd": 0.0452
+      },
+      "precision": {
+        "mean": 0.6561,
+        "sd": 0.0338
+      },
+      "f1": {
+        "mean": 0.754,
+        "sd": 0.026
+      },
+      "flagged_share": {
+        "mean": 0.3362,
+        "sd": 0.0256
+      },
+      "cost_per_claim": {
+        "mean": 0.2537,
+        "sd": 0.052
+      },
+      "mean_predicted": 0.2463,
+      "fraud_rate": 0.2475
+    },
+    "logreg_no_hobbies": {
+      "threshold": {
+        "mean": 0.2384,
+        "sd": 0.027
+      },
+      "pr_auc": {
+        "mean": 0.5459,
+        "sd": 0.0622
+      },
+      "roc_auc": {
+        "mean": 0.7578,
+        "sd": 0.0377
+      },
+      "brier": {
+        "mean": 0.1427,
+        "sd": 0.0115
+      },
+      "recall": {
+        "mean": 0.6739,
+        "sd": 0.0561
+      },
+      "precision": {
+        "mean": 0.5858,
+        "sd": 0.0615
+      },
+      "f1": {
+        "mean": 0.6242,
+        "sd": 0.0456
+      },
+      "flagged_share": {
+        "mean": 0.288,
+        "sd": 0.0411
+      },
+      "cost_per_claim": {
+        "mean": 0.525,
+        "sd": 0.0731
+      },
+      "mean_predicted": 0.2473,
+      "fraud_rate": 0.2475
+    },
+    "logreg_two_features": {
+      "threshold": {
+        "mean": 0.2368,
+        "sd": 0.0219
+      },
+      "pr_auc": {
+        "mean": 0.7318,
+        "sd": 0.0567
+      },
+      "roc_auc": {
+        "mean": 0.896,
+        "sd": 0.026
+      },
+      "brier": {
+        "mean": 0.1002,
+        "sd": 0.0086
+      },
+      "recall": {
+        "mean": 0.893,
+        "sd": 0.0419
+      },
+      "precision": {
+        "mean": 0.6539,
+        "sd": 0.0355
+      },
+      "f1": {
+        "mean": 0.754,
+        "sd": 0.0273
+      },
+      "flagged_share": {
+        "mean": 0.339,
+        "sd": 0.0255
+      },
+      "cost_per_claim": {
+        "mean": 0.2505,
+        "sd": 0.0498
+      },
+      "mean_predicted": 0.2467,
+      "fraud_rate": 0.2475
+    },
+    "logreg_weighted": {
+      "threshold": {
+        "mean": 0.4536,
+        "sd": 0.0481
+      },
+      "pr_auc": {
+        "mean": 0.7098,
+        "sd": 0.0479
+      },
+      "roc_auc": {
+        "mean": 0.8846,
+        "sd": 0.0289
+      },
+      "brier": {
+        "mean": 0.1177,
+        "sd": 0.0118
+      },
+      "recall": {
+        "mean": 0.8869,
+        "sd": 0.0453
+      },
+      "precision": {
+        "mean": 0.6539,
+        "sd": 0.0346
+      },
+      "f1": {
+        "mean": 0.7517,
+        "sd": 0.0248
+      },
+      "flagged_share": {
+        "mean": 0.3367,
+        "sd": 0.0273
+      },
+      "cost_per_claim": {
+        "mean": 0.2572,
+        "sd": 0.0501
+      },
+      "mean_predicted": 0.3628,
+      "fraud_rate": 0.2475
+    },
+    "network": {
+      "threshold": {
+        "mean": 0.144,
+        "sd": 0.0407
+      },
+      "pr_auc": {
+        "mean": 0.7088,
+        "sd": 0.0537
+      },
+      "roc_auc": {
+        "mean": 0.8794,
+        "sd": 0.0275
+      },
+      "brier": {
+        "mean": 0.1084,
+        "sd": 0.0094
+      },
+      "recall": {
+        "mean": 0.8757,
+        "sd": 0.0531
+      },
+      "precision": {
+        "mean": 0.5848,
+        "sd": 0.0401
+      },
+      "f1": {
+        "mean": 0.6998,
+        "sd": 0.0333
+      },
+      "flagged_share": {
+        "mean": 0.3725,
+        "sd": 0.0359
+      },
+      "cost_per_claim": {
+        "mean": 0.3095,
+        "sd": 0.0622
+      },
+      "mean_predicted": 0.2373,
+      "fraud_rate": 0.2475
+    },
+    "network_20_epochs": {
+      "threshold": {
+        "mean": 0.188,
+        "sd": 0.0112
+      },
+      "pr_auc": {
+        "mean": 0.6574,
+        "sd": 0.0722
+      },
+      "roc_auc": {
+        "mean": 0.8649,
+        "sd": 0.0314
+      },
+      "brier": {
+        "mean": 0.1189,
+        "sd": 0.0119
+      },
+      "recall": {
+        "mean": 0.8749,
+        "sd": 0.0518
+      },
+      "precision": {
+        "mean": 0.5974,
+        "sd": 0.0452
+      },
+      "f1": {
+        "mean": 0.7088,
+        "sd": 0.0396
+      },
+      "flagged_share": {
+        "mean": 0.3642,
+        "sd": 0.0334
+      },
+      "cost_per_claim": {
+        "mean": 0.3027,
+        "sd": 0.068
+      },
+      "mean_predicted": 0.2321,
+      "fraud_rate": 0.2475
+    },
+    "network_50_epochs": {
+      "threshold": {
+        "mean": 0.1308,
+        "sd": 0.0319
+      },
+      "pr_auc": {
+        "mean": 0.7086,
+        "sd": 0.0489
+      },
+      "roc_auc": {
+        "mean": 0.8758,
+        "sd": 0.0272
+      },
+      "brier": {
+        "mean": 0.1114,
+        "sd": 0.01
+      },
+      "recall": {
+        "mean": 0.8657,
+        "sd": 0.0491
+      },
+      "precision": {
+        "mean": 0.575,
+        "sd": 0.0357
+      },
+      "f1": {
+        "mean": 0.6898,
+        "sd": 0.0289
+      },
+      "flagged_share": {
+        "mean": 0.374,
+        "sd": 0.0319
+      },
+      "cost_per_claim": {
+        "mean": 0.326,
+        "sd": 0.0555
+      },
+      "mean_predicted": 0.239,
+      "fraud_rate": 0.2475
+    },
+    "network_no_hobbies": {
+      "threshold": {
+        "mean": 0.262,
+        "sd": 0.033
+      },
+      "pr_auc": {
+        "mean": 0.5312,
+        "sd": 0.0617
+      },
+      "roc_auc": {
+        "mean": 0.7502,
+        "sd": 0.0372
+      },
+      "brier": {
+        "mean": 0.1471,
+        "sd": 0.0125
+      },
+      "recall": {
+        "mean": 0.674,
+        "sd": 0.0608
+      },
+      "precision": {
+        "mean": 0.5685,
+        "sd": 0.0584
+      },
+      "f1": {
+        "mean": 0.614,
+        "sd": 0.0432
+      },
+      "flagged_share": {
+        "mean": 0.2965,
+        "sd": 0.042
+      },
+      "cost_per_claim": {
+        "mean": 0.5335,
+        "sd": 0.0728
+      },
+      "mean_predicted": 0.2418,
+      "fraud_rate": 0.2475
+    },
+    "network_two_features": {
+      "threshold": {
+        "mean": 0.1608,
+        "sd": 0.04
+      },
+      "pr_auc": {
+        "mean": 0.7353,
+        "sd": 0.0627
+      },
+      "roc_auc": {
+        "mean": 0.8955,
+        "sd": 0.0292
+      },
+      "brier": {
+        "mean": 0.0991,
+        "sd": 0.0109
+      },
+      "recall": {
+        "mean": 0.8879,
+        "sd": 0.0441
+      },
+      "precision": {
+        "mean": 0.6312,
+        "sd": 0.0386
+      },
+      "f1": {
+        "mean": 0.7369,
+        "sd": 0.031
+      },
+      "flagged_share": {
+        "mean": 0.3493,
+        "sd": 0.0256
+      },
+      "cost_per_claim": {
+        "mean": 0.2683,
+        "sd": 0.0544
+      },
+      "mean_predicted": 0.2428,
+      "fraud_rate": 0.2475
+    },
+    "network_weighted": {
+      "threshold": {
+        "mean": 0.3688,
+        "sd": 0.0635
+      },
+      "pr_auc": {
+        "mean": 0.7054,
+        "sd": 0.0567
+      },
+      "roc_auc": {
+        "mean": 0.8765,
+        "sd": 0.03
+      },
+      "brier": {
+        "mean": 0.1214,
+        "sd": 0.0125
+      },
+      "recall": {
+        "mean": 0.8635,
+        "sd": 0.0588
+      },
+      "precision": {
+        "mean": 0.6072,
+        "sd": 0.0448
+      },
+      "f1": {
+        "mean": 0.7113,
+        "sd": 0.0383
+      },
+      "flagged_share": {
+        "mean": 0.354,
+        "sd": 0.0376
+      },
+      "cost_per_claim": {
+        "mean": 0.309,
+        "sd": 0.0694
+      },
+      "mean_predicted": 0.3368,
+      "fraud_rate": 0.2475
+    },
+    "network_weighted_20_epochs": {
+      "threshold": {
+        "mean": 0.3928,
+        "sd": 0.0316
+      },
+      "pr_auc": {
+        "mean": 0.663,
+        "sd": 0.0637
+      },
+      "roc_auc": {
+        "mean": 0.8655,
+        "sd": 0.0297
+      },
+      "brier": {
+        "mean": 0.1299,
+        "sd": 0.0125
+      },
+      "recall": {
+        "mean": 0.8749,
+        "sd": 0.0532
+      },
+      "precision": {
+        "mean": 0.6094,
+        "sd": 0.0401
+      },
+      "f1": {
+        "mean": 0.7173,
+        "sd": 0.036
+      },
+      "flagged_share": {
+        "mean": 0.3565,
+        "sd": 0.0291
+      },
+      "cost_per_claim": {
+        "mean": 0.295,
+        "sd": 0.0667
+      },
+      "mean_predicted": 0.3682,
+      "fraud_rate": 0.2475
+    },
+    "network_weighted_50_epochs": {
+      "threshold": {
+        "mean": 0.312,
+        "sd": 0.0664
+      },
+      "pr_auc": {
+        "mean": 0.7077,
+        "sd": 0.0571
+      },
+      "roc_auc": {
+        "mean": 0.8738,
+        "sd": 0.0308
+      },
+      "brier": {
+        "mean": 0.1236,
+        "sd": 0.0133
+      },
+      "recall": {
+        "mean": 0.8534,
+        "sd": 0.0513
+      },
+      "precision": {
+        "mean": 0.5857,
+        "sd": 0.0461
+      },
+      "f1": {
+        "mean": 0.6931,
+        "sd": 0.0383
+      },
+      "flagged_share": {
+        "mean": 0.363,
+        "sd": 0.0385
+      },
+      "cost_per_claim": {
+        "mean": 0.333,
+        "sd": 0.0644
+      },
+      "mean_predicted": 0.3227,
+      "fraud_rate": 0.2475
+    },
+    "rule": {
+      "threshold": {
+        "mean": 0.3464,
+        "sd": 0.0049
+      },
+      "pr_auc": {
+        "mean": 0.6118,
+        "sd": 0.0347
+      },
+      "roc_auc": {
+        "mean": 0.8689,
+        "sd": 0.0207
+      },
+      "brier": {
+        "mean": 0.1022,
+        "sd": 0.0098
+      },
+      "recall": {
+        "mean": 0.894,
+        "sd": 0.0411
+      },
+      "precision": {
+        "mean": 0.655,
+        "sd": 0.0348
+      },
+      "f1": {
+        "mean": 0.7552,
+        "sd": 0.0269
+      },
+      "flagged_share": {
+        "mean": 0.3387,
+        "sd": 0.0247
+      },
+      "cost_per_claim": {
+        "mean": 0.2487,
+        "sd": 0.0491
+      },
+      "mean_predicted": 0.2476,
+      "fraud_rate": 0.2475
+    }
+  },
+  "comparisons": [
+    {
+      "model": "network",
+      "reference": "logreg",
+      "pr_auc": {
+        "mean": -0.011,
+        "ci_low": -0.0461,
+        "ci_high": 0.0242,
+        "folds_better": 10,
+        "folds": 25
+      },
+      "brier": {
+        "mean": 0.0054,
+        "ci_low": -0.0004,
+        "ci_high": 0.0112,
+        "folds_better": 5,
+        "folds": 25
+      },
+      "f1": {
+        "mean": -0.0542,
+        "ci_low": -0.0833,
+        "ci_high": -0.025,
+        "folds_better": 0,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": 0.0557,
+        "ci_low": 0.0031,
+        "ci_high": 0.1084,
+        "folds_better": 3,
+        "folds": 25
+      }
+    },
+    {
+      "model": "logreg",
+      "reference": "rule",
+      "pr_auc": {
+        "mean": 0.1079,
+        "ci_low": 0.0566,
+        "ci_high": 0.1592,
+        "folds_better": 25,
+        "folds": 25
+      },
+      "brier": {
+        "mean": 0.0008,
+        "ci_low": -0.006,
+        "ci_high": 0.0075,
+        "folds_better": 11,
+        "folds": 25
+      },
+      "f1": {
+        "mean": -0.0012,
+        "ci_low": -0.0137,
+        "ci_high": 0.0114,
+        "folds_better": 8,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": 0.005,
+        "ci_low": -0.0167,
+        "ci_high": 0.0267,
+        "folds_better": 7,
+        "folds": 25
+      }
+    },
+    {
+      "model": "network",
+      "reference": "rule",
+      "pr_auc": {
+        "mean": 0.097,
+        "ci_low": 0.0359,
+        "ci_high": 0.158,
+        "folds_better": 24,
+        "folds": 25
+      },
+      "brier": {
+        "mean": 0.0061,
+        "ci_low": -0.0035,
+        "ci_high": 0.0158,
+        "folds_better": 7,
+        "folds": 25
+      },
+      "f1": {
+        "mean": -0.0554,
+        "ci_low": -0.0872,
+        "ci_high": -0.0235,
+        "folds_better": 0,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": 0.0607,
+        "ci_low": 0.0087,
+        "ci_high": 0.1128,
+        "folds_better": 3,
+        "folds": 25
+      }
+    },
+    {
+      "model": "logreg_weighted",
+      "reference": "logreg",
+      "pr_auc": {
+        "mean": -0.0099,
+        "ci_low": -0.0258,
+        "ci_high": 0.006,
+        "folds_better": 7,
+        "folds": 25
+      },
+      "brier": {
+        "mean": 0.0147,
+        "ci_low": 0.0077,
+        "ci_high": 0.0218,
+        "folds_better": 0,
+        "folds": 25
+      },
+      "f1": {
+        "mean": -0.0023,
+        "ci_low": -0.0129,
+        "ci_high": 0.0083,
+        "folds_better": 4,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": 0.0035,
+        "ci_low": -0.0118,
+        "ci_high": 0.0188,
+        "folds_better": 4,
+        "folds": 25
+      }
+    },
+    {
+      "model": "network_weighted",
+      "reference": "network",
+      "pr_auc": {
+        "mean": -0.0034,
+        "ci_low": -0.0271,
+        "ci_high": 0.0204,
+        "folds_better": 12,
+        "folds": 25
+      },
+      "brier": {
+        "mean": 0.013,
+        "ci_low": 0.005,
+        "ci_high": 0.0209,
+        "folds_better": 0,
+        "folds": 25
+      },
+      "f1": {
+        "mean": 0.0115,
+        "ci_low": -0.0158,
+        "ci_high": 0.0389,
+        "folds_better": 18,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": -0.0005,
+        "ci_low": -0.0371,
+        "ci_high": 0.0361,
+        "folds_better": 11,
+        "folds": 25
+      }
+    },
+    {
+      "model": "logreg_no_hobbies",
+      "reference": "logreg",
+      "pr_auc": {
+        "mean": -0.1738,
+        "ci_low": -0.2411,
+        "ci_high": -0.1066,
+        "folds_better": 0,
+        "folds": 25
+      },
+      "brier": {
+        "mean": 0.0397,
+        "ci_low": 0.0298,
+        "ci_high": 0.0495,
+        "folds_better": 0,
+        "folds": 25
+      },
+      "f1": {
+        "mean": -0.1298,
+        "ci_low": -0.1686,
+        "ci_high": -0.0909,
+        "folds_better": 0,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": 0.2712,
+        "ci_low": 0.2065,
+        "ci_high": 0.336,
+        "folds_better": 0,
+        "folds": 25
+      }
+    },
+    {
+      "model": "network_no_hobbies",
+      "reference": "network",
+      "pr_auc": {
+        "mean": -0.1775,
+        "ci_low": -0.2573,
+        "ci_high": -0.0977,
+        "folds_better": 0,
+        "folds": 25
+      },
+      "brier": {
+        "mean": 0.0387,
+        "ci_low": 0.0274,
+        "ci_high": 0.0501,
+        "folds_better": 0,
+        "folds": 25
+      },
+      "f1": {
+        "mean": -0.0858,
+        "ci_low": -0.1324,
+        "ci_high": -0.0393,
+        "folds_better": 0,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": 0.224,
+        "ci_low": 0.1397,
+        "ci_high": 0.3083,
+        "folds_better": 0,
+        "folds": 25
+      }
+    },
+    {
+      "model": "logreg_two_features",
+      "reference": "logreg",
+      "pr_auc": {
+        "mean": 0.0121,
+        "ci_low": -0.0149,
+        "ci_high": 0.0392,
+        "folds_better": 16,
+        "folds": 25
+      },
+      "brier": {
+        "mean": -0.0028,
+        "ci_low": -0.0056,
+        "ci_high": -0.0,
+        "folds_better": 21,
+        "folds": 25
+      },
+      "f1": {
+        "mean": 0.0,
+        "ci_low": -0.0131,
+        "ci_high": 0.0132,
+        "folds_better": 6,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": -0.0033,
+        "ci_low": -0.0249,
+        "ci_high": 0.0184,
+        "folds_better": 7,
+        "folds": 25
+      }
+    },
+    {
+      "model": "network_two_features",
+      "reference": "network",
+      "pr_auc": {
+        "mean": 0.0266,
+        "ci_low": -0.0302,
+        "ci_high": 0.0833,
+        "folds_better": 20,
+        "folds": 25
+      },
+      "brier": {
+        "mean": -0.0093,
+        "ci_low": -0.0175,
+        "ci_high": -0.0011,
+        "folds_better": 24,
+        "folds": 25
+      },
+      "f1": {
+        "mean": 0.0371,
+        "ci_low": 0.002,
+        "ci_high": 0.0722,
+        "folds_better": 23,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": -0.0413,
+        "ci_low": -0.0966,
+        "ci_high": 0.0141,
+        "folds_better": 20,
+        "folds": 25
+      }
+    },
+    {
+      "model": "network_20_epochs",
+      "reference": "network",
+      "pr_auc": {
+        "mean": -0.0513,
+        "ci_low": -0.0959,
+        "ci_high": -0.0068,
+        "folds_better": 1,
+        "folds": 25
+      },
+      "brier": {
+        "mean": 0.0105,
+        "ci_low": 0.0028,
+        "ci_high": 0.0182,
+        "folds_better": 1,
+        "folds": 25
+      },
+      "f1": {
+        "mean": 0.009,
+        "ci_low": -0.0246,
+        "ci_high": 0.0425,
+        "folds_better": 17,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": -0.0068,
+        "ci_low": -0.0707,
+        "ci_high": 0.0572,
+        "folds_better": 14,
+        "folds": 25
+      }
+    },
+    {
+      "model": "network_50_epochs",
+      "reference": "network",
+      "pr_auc": {
+        "mean": -0.0002,
+        "ci_low": -0.0174,
+        "ci_high": 0.0171,
+        "folds_better": 11,
+        "folds": 25
+      },
+      "brier": {
+        "mean": 0.003,
+        "ci_low": 0.0001,
+        "ci_high": 0.006,
+        "folds_better": 3,
+        "folds": 25
+      },
+      "f1": {
+        "mean": -0.01,
+        "ci_low": -0.0276,
+        "ci_high": 0.0076,
+        "folds_better": 6,
+        "folds": 25
+      },
+      "cost_per_claim": {
+        "mean": 0.0165,
+        "ci_low": -0.0226,
+        "ci_high": 0.0556,
+        "folds_better": 7,
+        "folds": 25
+      }
+    }
+  ],
+  "cost_sensitivity": {
+    "3": {
+      "dummy": {
+        "threshold": 0.62,
+        "recall": 0.0,
+        "precision": 0.0,
+        "flagged_share": 0.0,
+        "cost_per_claim": 0.7425
+      },
+      "rule": {
+        "threshold": 0.34,
+        "recall": 0.894,
+        "precision": 0.655,
+        "flagged_share": 0.3387,
+        "cost_per_claim": 0.1963
+      },
+      "logreg": {
+        "threshold": 0.24,
+        "recall": 0.8879,
+        "precision": 0.6604,
+        "flagged_share": 0.3337,
+        "cost_per_claim": 0.1973
+      },
+      "network": {
+        "threshold": 0.23,
+        "recall": 0.8454,
+        "precision": 0.6256,
+        "flagged_share": 0.3368,
+        "cost_per_claim": 0.2423
+      }
+    },
+    "5": {
+      "dummy": {
+        "threshold": 0.13,
+        "recall": 1.0,
+        "precision": 0.2475,
+        "flagged_share": 1.0,
+        "cost_per_claim": 0.7525
+      },
+      "rule": {
+        "threshold": 0.34,
+        "recall": 0.894,
+        "precision": 0.655,
+        "flagged_share": 0.3387,
+        "cost_per_claim": 0.2487
+      },
+      "logreg": {
+        "threshold": 0.24,
+        "recall": 0.889,
+        "precision": 0.6561,
+        "flagged_share": 0.3362,
+        "cost_per_claim": 0.2537
+      },
+      "network": {
+        "threshold": 0.12,
+        "recall": 0.8757,
+        "precision": 0.5848,
+        "flagged_share": 0.3725,
+        "cost_per_claim": 0.3095
+      }
+    },
+    "10": {
+      "dummy": {
+        "threshold": 0.13,
+        "recall": 1.0,
+        "precision": 0.2475,
+        "flagged_share": 1.0,
+        "cost_per_claim": 0.7525
+      },
+      "rule": {
+        "threshold": 0.34,
+        "recall": 0.894,
+        "precision": 0.655,
+        "flagged_share": 0.3387,
+        "cost_per_claim": 0.38
+      },
+      "logreg": {
+        "threshold": 0.19,
+        "recall": 0.89,
+        "precision": 0.6421,
+        "flagged_share": 0.3443,
+        "cost_per_claim": 0.3965
+      },
+      "network": {
+        "threshold": 0.12,
+        "recall": 0.8929,
+        "precision": 0.5683,
+        "flagged_share": 0.3907,
+        "cost_per_claim": 0.4348
+      }
+    }
+  },
+  "subgroups": [
+    {
+      "model": "logreg",
+      "attribute": "sex",
+      "group": "FEMALE",
+      "claims": 426,
+      "frauds": 105,
+      "recall": 0.8667,
+      "recall_ci": [
+        0.7886,
+        0.9189
+      ],
+      "false_positive_rate": 0.1402,
+      "false_positive_rate_ci": [
+        0.1064,
+        0.1824
+      ]
+    },
+    {
+      "model": "logreg",
+      "attribute": "sex",
+      "group": "MALE",
+      "claims": 374,
+      "frauds": 93,
+      "recall": 0.9247,
+      "recall_ci": [
+        0.8527,
+        0.9631
+      ],
+      "false_positive_rate": 0.1566,
+      "false_positive_rate_ci": [
+        0.1188,
+        0.2037
+      ]
+    },
+    {
+      "model": "network",
+      "attribute": "sex",
+      "group": "FEMALE",
+      "claims": 426,
+      "frauds": 105,
+      "recall": 0.819,
+      "recall_ci": [
+        0.7346,
+        0.881
+      ],
+      "false_positive_rate": 0.2087,
+      "false_positive_rate_ci": [
+        0.1678,
+        0.2565
+      ]
+    },
+    {
+      "model": "network",
+      "attribute": "sex",
+      "group": "MALE",
+      "claims": 374,
+      "frauds": 93,
+      "recall": 0.8925,
+      "recall_ci": [
+        0.8133,
+        0.9405
+      ],
+      "false_positive_rate": 0.21,
+      "false_positive_rate_ci": [
+        0.1664,
+        0.2613
+      ]
+    },
+    {
+      "model": "rule",
+      "attribute": "sex",
+      "group": "FEMALE",
+      "claims": 426,
+      "frauds": 105,
+      "recall": 0.8667,
+      "recall_ci": [
+        0.7886,
+        0.9189
+      ],
+      "false_positive_rate": 0.1464,
+      "false_positive_rate_ci": [
+        0.1119,
+        0.1893
+      ]
+    },
+    {
+      "model": "rule",
+      "attribute": "sex",
+      "group": "MALE",
+      "claims": 374,
+      "frauds": 93,
+      "recall": 0.9247,
+      "recall_ci": [
+        0.8527,
+        0.9631
+      ],
+      "false_positive_rate": 0.1673,
+      "false_positive_rate_ci": [
+        0.1282,
+        0.2153
+      ]
+    },
+    {
+      "model": "logreg",
+      "attribute": "age",
+      "group": "30-39",
+      "claims": 314,
+      "frauds": 78,
+      "recall": 0.8846,
+      "recall_ci": [
+        0.795,
+        0.9381
+      ],
+      "false_positive_rate": 0.1441,
+      "false_positive_rate_ci": [
+        0.105,
+        0.1946
+      ]
+    },
+    {
+      "model": "logreg",
+      "attribute": "age",
+      "group": "40-49",
+      "claims": 261,
+      "frauds": 59,
+      "recall": 0.8814,
+      "recall_ci": [
+        0.7748,
+        0.9413
+      ],
+      "false_positive_rate": 0.1287,
+      "false_positive_rate_ci": [
+        0.0894,
+        0.1819
+      ]
+    },
+    {
+      "model": "logreg",
+      "attribute": "age",
+      "group": "50 and over",
+      "claims": 100,
+      "frauds": 30,
+      "recall": 0.9667,
+      "recall_ci": [
+        0.8333,
+        0.9941
+      ],
+      "false_positive_rate": 0.2,
+      "false_positive_rate_ci": [
+        0.123,
+        0.3082
+      ]
+    },
+    {
+      "model": "logreg",
+      "attribute": "age",
+      "group": "under 30",
+      "claims": 125,
+      "frauds": 31,
+      "recall": 0.871,
+      "recall_ci": [
+        0.7115,
+        0.9487
+      ],
+      "false_positive_rate": 0.1596,
+      "false_positive_rate_ci": [
+        0.0992,
+        0.2467
+      ]
+    },
+    {
+      "model": "network",
+      "attribute": "age",
+      "group": "30-39",
+      "claims": 314,
+      "frauds": 78,
+      "recall": 0.8462,
+      "recall_ci": [
+        0.7501,
+        0.9097
+      ],
+      "false_positive_rate": 0.2161,
+      "false_positive_rate_ci": [
+        0.1684,
+        0.2729
+      ]
+    },
+    {
+      "model": "network",
+      "attribute": "age",
+      "group": "40-49",
+      "claims": 261,
+      "frauds": 59,
+      "recall": 0.8475,
+      "recall_ci": [
+        0.7348,
+        0.9176
+      ],
+      "false_positive_rate": 0.1782,
+      "false_positive_rate_ci": [
+        0.1316,
+        0.2368
+      ]
+    },
+    {
+      "model": "network",
+      "attribute": "age",
+      "group": "50 and over",
+      "claims": 100,
+      "frauds": 30,
+      "recall": 0.9333,
+      "recall_ci": [
+        0.7868,
+        0.9815
+      ],
+      "false_positive_rate": 0.2857,
+      "false_positive_rate_ci": [
+        0.1932,
+        0.4005
+      ]
+    },
+    {
+      "model": "network",
+      "attribute": "age",
+      "group": "under 30",
+      "claims": 125,
+      "frauds": 31,
+      "recall": 0.8065,
+      "recall_ci": [
+        0.6372,
+        0.9081
+      ],
+      "false_positive_rate": 0.2021,
+      "false_positive_rate_ci": [
+        0.1334,
+        0.2943
+      ]
+    },
+    {
+      "model": "rule",
+      "attribute": "age",
+      "group": "30-39",
+      "claims": 314,
+      "frauds": 78,
+      "recall": 0.8846,
+      "recall_ci": [
+        0.795,
+        0.9381
+      ],
+      "false_positive_rate": 0.1483,
+      "false_positive_rate_ci": [
+        0.1086,
+        0.1993
+      ]
+    },
+    {
+      "model": "rule",
+      "attribute": "age",
+      "group": "40-49",
+      "claims": 261,
+      "frauds": 59,
+      "recall": 0.8814,
+      "recall_ci": [
+        0.7748,
+        0.9413
+      ],
+      "false_positive_rate": 0.1436,
+      "false_positive_rate_ci": [
+        0.1019,
+        0.1986
+      ]
+    },
+    {
+      "model": "rule",
+      "attribute": "age",
+      "group": "50 and over",
+      "claims": 100,
+      "frauds": 30,
+      "recall": 0.9667,
+      "recall_ci": [
+        0.8333,
+        0.9941
+      ],
+      "false_positive_rate": 0.2143,
+      "false_positive_rate_ci": [
+        0.1344,
+        0.3239
+      ]
+    },
+    {
+      "model": "rule",
+      "attribute": "age",
+      "group": "under 30",
+      "claims": 125,
+      "frauds": 31,
+      "recall": 0.871,
+      "recall_ci": [
+        0.7115,
+        0.9487
+      ],
+      "false_positive_rate": 0.1596,
+      "false_positive_rate_ci": [
+        0.0992,
+        0.2467
+      ]
+    }
+  ]
+}

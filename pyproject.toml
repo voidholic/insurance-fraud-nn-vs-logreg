@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fraud-triage"
-version = "0.1.0"
+version = "1.0.0"
 description = "Neural network vs. logistic regression for triaging auto insurance claims."
 authors = [{ name = "Efraín Brito" }]
 license = "MIT"

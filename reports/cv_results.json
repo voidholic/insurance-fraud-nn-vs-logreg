@@ -1014,6 +1014,16 @@
       }
     }
   },
+  "near_threshold": {
+    "logreg": {
+      "margin": 0.07,
+      "unstable_claims": 11
+    },
+    "network": {
+      "margin": 0.07,
+      "unstable_claims": 123
+    }
+  },
   "subgroups": [
     {
       "model": "logreg",

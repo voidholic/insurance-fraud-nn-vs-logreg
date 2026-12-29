@@ -2,6 +2,7 @@
 
 import numpy as np
 import pandas as pd
+from sklearn.dummy import DummyClassifier
 from sklearn.model_selection import StratifiedShuffleSplit
 
 from fraud_triage.config import (
@@ -48,10 +49,15 @@ def split_sensitivity(train: pd.DataFrame, test: pd.DataFrame, fixed: dict[str, 
     """
     claims = pd.concat([train, test]).sort_index()
     splitter = StratifiedShuffleSplit(RANDOM_SPLITS, test_size=len(test), random_state=SEED)
-    values = {"rule": [], "logreg": []}
+    values = {"dummy": [], "rule": [], "logreg": []}
     for train_rows, test_rows in splitter.split(claims, claims[TARGET]):
         fit_part, test_part = claims.iloc[train_rows], claims.iloc[test_rows]
-        for name, model in (("rule", TwoFeatureRule()), ("logreg", build_logreg(FEATURES))):
+        candidates = {
+            "dummy": DummyClassifier(strategy="prior"),
+            "rule": TwoFeatureRule(),
+            "logreg": build_logreg(FEATURES),
+        }
+        for name, model in candidates.items():
             model.fit(fit_part[FEATURES], fit_part[TARGET])
             score = model.predict_proba(test_part[FEATURES])[:, 1]
             values[name].append(ranking_metrics(test_part[TARGET], score)["pr_auc"])
@@ -77,6 +83,30 @@ def high_risk_hobbies(train: pd.DataFrame, test: pd.DataFrame, hobbies: list[str
     return {
         "hobbies": hobbies,
         **{name: {"claims": len(y), "fraud_rate": float(y.mean())} for name, y in fraud.items()},
+    }
+
+
+def disagreements(models: dict, thresholds: dict[str, float], claims: pd.DataFrame) -> dict:
+    """Count the claims flagged by only one model, with their own and with equal thresholds.
+
+    Descriptive only: it uses every claim, including those the models were trained on.
+    """
+    scores = {
+        name: models[name].predict_proba(claims[FEATURES])[:, 1] for name in ("logreg", "network")
+    }
+
+    def count(logreg_threshold: float, network_threshold: float) -> dict:
+        logreg = scores["logreg"] >= logreg_threshold
+        network = scores["network"] >= network_threshold
+        return {
+            "only_logreg": int((logreg & ~network).sum()),
+            "only_network": int((network & ~logreg).sum()),
+        }
+
+    return {
+        "claims": len(claims),
+        "own_thresholds": count(thresholds["logreg"], thresholds["network"]),
+        "both_at_logreg_threshold": count(thresholds["logreg"], thresholds["logreg"]),
     }
 
 
@@ -125,8 +155,14 @@ def run_evaluation(train: pd.DataFrame, test: pd.DataFrame) -> dict:
             train, test, metadata["rule"]["high_risk"]["insured_hobbies"]
         ),
         "split_sensitivity": split_sensitivity(
-            train, test, {name: results[name]["pr_auc"]["value"] for name in ("rule", "logreg")}
+            train,
+            test,
+            {
+                "dummy": float(np.mean(y)),  # A constant score: PR-AUC equals the fraud rate.
+                **{name: results[name]["pr_auc"]["value"] for name in ("rule", "logreg")},
+            },
         ),
+        "disagreements": disagreements(models, thresholds, pd.concat([train, test])),
     }
     write_json(summary, TEST_RESULTS_PATH)
     return summary

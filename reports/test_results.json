@@ -283,6 +283,13 @@
     }
   },
   "split_sensitivity": {
+    "dummy": {
+      "random_splits": 300,
+      "pr_auc_mean": 0.245,
+      "pr_auc_sd": 0.0,
+      "fixed_split_pr_auc": 0.245,
+      "share_of_splits_at_or_below_fixed": 1.0
+    },
     "rule": {
       "random_splits": 300,
       "pr_auc_mean": 0.606,
@@ -296,6 +303,17 @@
       "pr_auc_sd": 0.061,
       "fixed_split_pr_auc": 0.5534,
       "share_of_splits_at_or_below_fixed": 0.0167
+    }
+  },
+  "disagreements": {
+    "claims": 1000,
+    "own_thresholds": {
+      "only_logreg": 0,
+      "only_network": 39
+    },
+    "both_at_logreg_threshold": {
+      "only_logreg": 13,
+      "only_network": 7
     }
   }
 }

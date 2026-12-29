@@ -19,7 +19,6 @@ from fraud_triage.models import NeuralNetwork, TwoFeatureRule, build_logreg
 from fraud_triage.validation import (
     cross_validate,
     final_threshold,
-    near_threshold_margin,
     summarize,
 )
 
@@ -91,10 +90,7 @@ def run_training(train: pd.DataFrame) -> dict:
     thresholds = {name: final_threshold(oof, name) for name in models}
     app_metadata = {
         "thresholds": thresholds,
-        "near_margins": {
-            name: near_threshold_margin(oof, name, thresholds[name])
-            for name in ("logreg", "network")
-        },
+        "near_margins": {name: near["margin"] for name, near in results["near_threshold"].items()},
         "input_options": input_options(train),
     }
     save_models(models, app_metadata)

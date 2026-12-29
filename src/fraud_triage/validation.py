@@ -146,21 +146,21 @@ def final_threshold(oof: pd.DataFrame, model: str, cost_ratio: float = COST_RATI
     return pick_threshold(predictions["y"], predictions["score"], cost_ratio)
 
 
-def near_threshold_margin(oof: pd.DataFrame, model: str, threshold: float) -> float:
+def near_threshold_margin(oof: pd.DataFrame, model: str, threshold: float) -> dict:
     """Distance from the threshold within which retraining tends to change the decision.
 
     Each claim has one out-of-fold score per CV repeat, from models trained on different
     subsets. Among the claims whose decision is not the same in every repeat, this is the
-    90th percentile of the distance between their mean score and the threshold.
+    90th percentile of the distance between their mean score and the threshold. The number
+    of unstable claims shows how much evidence supports the margin.
     """
     predictions = oof[oof["model"] == model]
     scores = predictions.pivot(index="row", columns="repeat", values="score")
     votes = (scores >= threshold).mean(axis=1)
     unstable = votes.between(0, 1, inclusive="neither")
-    if not unstable.any():
-        return 0.0
     distance = (scores.mean(axis=1) - threshold).abs()
-    return round(float(distance[unstable].quantile(0.9)), 2)
+    margin = round(float(distance[unstable].quantile(0.9)), 2) if unstable.any() else 0.0
+    return {"margin": margin, "unstable_claims": int(unstable.sum())}
 
 
 def paired_difference(folds: pd.DataFrame, model: str, reference: str, metric: str) -> dict:
@@ -269,5 +269,9 @@ def summarize(oof: pd.DataFrame, claims: pd.DataFrame) -> dict:
             for model, reference in COMPARISONS
         ],
         "cost_sensitivity": sensitivity,
+        "near_threshold": {
+            name: near_threshold_margin(oof, name, final_threshold(oof, name))
+            for name in ("logreg", "network")
+        },
         "subgroups": subgroup_metrics(oof, folds, claims),
     }

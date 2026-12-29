@@ -2,7 +2,7 @@
 
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 ![License: MIT](https://img.shields.io/badge/code-MIT-green)
-[![CI](https://github.com/voidholic/insurance-fraud-nn-vs-logreg/actions/workflows/ci.yml/badge.svg)](https://github.com/voidholic/insurance-fraud-nn-vs-logreg/actions/workflows/ci.yml)
+[![CI](https://github.com/voidholic/insurance-fraud-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/voidholic/insurance-fraud-triage/actions/workflows/ci.yml)
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://insurance-fraud-triage.streamlit.app)
 
 **On this dataset, the neural network adds no measurable gain over logistic regression, and two

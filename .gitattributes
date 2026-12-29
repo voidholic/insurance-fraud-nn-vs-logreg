@@ -9,3 +9,4 @@
 *.joblib binary
 *.png binary
 *.gif binary
+*.ipynb linguist-documentation

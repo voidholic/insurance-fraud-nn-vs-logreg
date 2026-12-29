@@ -2,6 +2,8 @@
 
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 ![License: MIT](https://img.shields.io/badge/code-MIT-green)
+[![CI](https://github.com/voidholic/insurance-fraud-nn-vs-logreg/actions/workflows/ci.yml/badge.svg)](https://github.com/voidholic/insurance-fraud-nn-vs-logreg/actions/workflows/ci.yml)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://insurance-fraud-triage.streamlit.app)
 
 **On this dataset, the neural network adds no measurable gain over logistic regression, and two
 of the ten features do as well as all of them.**
@@ -9,7 +11,7 @@ of the ten features do as well as all of them.**
 This project asks whether a small neural network earns its complexity when ranking 1,000 car
 insurance claims for human review.
 
-Live demo: coming soon
+**[Live demo](https://insurance-fraud-triage.streamlit.app)**
 
 ![Choosing an example claim in the app until the two models disagree](docs/assets/demo.gif)
 

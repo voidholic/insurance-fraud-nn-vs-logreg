@@ -13,7 +13,7 @@ First public version: an independent rebuild of a course project.
   cross-validation and paired intervals.
 - Cost-based thresholds, calibration and ablation analyses, subgroup checks and a sensitivity
   analysis of the test split.
-- Streamlit app that compares both models on one claim.
+- Streamlit app that compares both models on one claim ([live demo](https://insurance-fraud-triage.streamlit.app)).
 - Executed notebook, model card and data card.
 - `python -m fraud_triage all`, which regenerates models, metrics, figures and result tables.
 

@@ -35,6 +35,7 @@ def run_evaluate() -> None:
 
     from fraud_triage.evaluate import run_evaluation
     from fraud_triage.plots import save_figures
+    from fraud_triage.report import update_documents
 
     train, test = split_claims(load_claims())
     results = run_evaluation(train, test)
@@ -43,6 +44,8 @@ def run_evaluate() -> None:
         print(f"  {name:<8} test PR-AUC {metrics['pr_auc']['value']:.3f} [{low:.3f}, {high:.3f}]")
     figures = save_figures(pd.read_parquet(OOF_PATH))
     print(f"Saved {len(figures)} figures in {FIGURES_DIR.name}/")
+    update_documents()
+    print("Updated the result tables in README.md and docs/model_card.md")
 
 
 def run_all() -> None:

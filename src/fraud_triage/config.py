@@ -57,3 +57,4 @@ FIGURES_DIR = REPORTS_DIR / "figures"
 OOF_PATH = REPORTS_DIR / "oof_predictions.parquet"
 CV_RESULTS_PATH = REPORTS_DIR / "cv_results.json"
 TEST_RESULTS_PATH = REPORTS_DIR / "test_results.json"
+DOCUMENTS = [PROJECT_ROOT / "README.md", PROJECT_ROOT / "docs" / "model_card.md"]

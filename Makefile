@@ -1,7 +1,7 @@
 # On Windows without make, run the commands shown under each target.
 PYTHON ?= python
 
-.PHONY: install data test lint
+.PHONY: install data train evaluate all test lint
 
 install:
 	$(PYTHON) -m pip install -r requirements-dev.txt
@@ -9,6 +9,16 @@ install:
 
 data:
 	$(PYTHON) -m fraud_triage data
+
+train:
+	$(PYTHON) -m fraud_triage train
+
+evaluate:
+	$(PYTHON) -m fraud_triage evaluate
+
+# Download the data and regenerate every model, metric and figure.
+all:
+	$(PYTHON) -m fraud_triage all
 
 test:
 	$(PYTHON) -m pytest

@@ -5,6 +5,9 @@ PHASE0_REPORT.md
 data/raw/
 *.csv
 
+# Row-level predictions, regenerated with `python -m fraud_triage train`
+reports/*.parquet
+
 # Python
 .venv/
 venv/

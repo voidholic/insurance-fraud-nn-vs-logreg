@@ -1,0 +1,32 @@
+# Local planning notes (not part of the published project)
+PHASE0_REPORT.md
+
+# Dataset: downloaded with `python -m fraud_triage data`, never versioned
+data/raw/
+*.csv
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets and local configuration
+.env
+.env.*
+.streamlit/secrets.toml
+.claude/
+.mcp.json
+CLAUDE.local.md
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

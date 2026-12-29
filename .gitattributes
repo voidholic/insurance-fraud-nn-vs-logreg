@@ -1,0 +1,11 @@
+# Normalize text files to LF on every platform
+* text=auto eol=lf
+
+# Never touch CSV line endings: the dataset is verified by SHA-256
+*.csv -text
+
+# Binary artifacts
+*.keras binary
+*.joblib binary
+*.png binary
+*.gif binary

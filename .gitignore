@@ -8,6 +8,9 @@ data/raw/
 # Row-level predictions, regenerated with `python -m fraud_triage train`
 reports/*.parquet
 
+# Local app screenshots
+screenshots/
+
 # Python
 .venv/
 venv/

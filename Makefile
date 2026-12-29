@@ -1,7 +1,7 @@
 # On Windows without make, run the commands shown under each target.
 PYTHON ?= python
 
-.PHONY: install data train evaluate all test lint
+.PHONY: install data train evaluate all test lint app
 
 install:
 	$(PYTHON) -m pip install -r requirements-dev.txt
@@ -19,6 +19,9 @@ evaluate:
 # Download the data and regenerate every model, metric and figure.
 all:
 	$(PYTHON) -m fraud_triage all
+
+app:
+	$(PYTHON) -m streamlit run app/streamlit_app.py
 
 test:
 	$(PYTHON) -m pytest

@@ -28,11 +28,16 @@ Live demo: coming soon
   claims. The course split is atypical: claims with the hobbies chess and cross-fit are 86%
   fraudulent in training but 47% in test. It was not used for any modeling decision in this
   repository.
+  CV is probably optimistic (the features and the rule were chosen beforehand, and those hobbies are
+  more predictive in the training part), the course split is pessimistic, and the mean of 300 random
+  splits (0.657) is the most neutral estimate.
 - **Network vs. logistic regression:** the paired PR-AUC difference is -0.011 (95% CI -0.046 to
   0.024). The network also has a lower F1 and a higher cost.
 - **Two features are enough here.** Logistic regression with only incident severity and hobby
-  reaches 0.732 in CV. PR-AUC understates the rule, which gives only two different scores, so
-  compare it by F1 and cost.
+  reaches 0.732 in CV. This conclusion is exploratory: both features were identified in a
+  preliminary look at all 1,000 claims (see the
+  [evaluation protocol](docs/model_card.md#evaluation-protocol)). PR-AUC understates the rule, which
+  gives only two different scores, so compare it by F1 and cost.
 - **Hobby is a warning sign.** Without it, PR-AUC falls to 0.546. It is probably an artifact of
   this dataset, not a real fraud signal.
 - **When the final models disagree** (39 of the 1,000 claims, training ones included), it is always
@@ -105,5 +110,6 @@ Originally submitted as a three-person course project (Artificial Intelligence, 
 
 ## License
 
-The code is under the [MIT License](LICENSE). The dataset is not included and has its own license
-(CC BY 4.0); see [data/README.md](data/README.md).
+The code is under the [MIT License](LICENSE). The dataset is not included. It is published on
+Mendeley Data under CC BY 4.0; its original provenance is unclear (see
+[data/README.md](data/README.md)).

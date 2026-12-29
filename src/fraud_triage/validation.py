@@ -146,6 +146,23 @@ def final_threshold(oof: pd.DataFrame, model: str, cost_ratio: float = COST_RATI
     return pick_threshold(predictions["y"], predictions["score"], cost_ratio)
 
 
+def near_threshold_margin(oof: pd.DataFrame, model: str, threshold: float) -> float:
+    """Distance from the threshold within which retraining tends to change the decision.
+
+    Each claim has one out-of-fold score per CV repeat, from models trained on different
+    subsets. Among the claims whose decision is not the same in every repeat, this is the
+    90th percentile of the distance between their mean score and the threshold.
+    """
+    predictions = oof[oof["model"] == model]
+    scores = predictions.pivot(index="row", columns="repeat", values="score")
+    votes = (scores >= threshold).mean(axis=1)
+    unstable = votes.between(0, 1, inclusive="neither")
+    if not unstable.any():
+        return 0.0
+    distance = (scores.mean(axis=1) - threshold).abs()
+    return round(float(distance[unstable].quantile(0.9)), 2)
+
+
 def paired_difference(folds: pd.DataFrame, model: str, reference: str, metric: str) -> dict:
     """Mean paired difference with a 95% CI (Nadeau-Bengio corrected resampled t interval).
 

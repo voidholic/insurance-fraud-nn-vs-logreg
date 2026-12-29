@@ -1,9 +1,5 @@
 """Evaluate the saved models on the held-out test set. Nothing is chosen here."""
 
-import json
-from pathlib import Path
-
-import joblib
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedShuffleSplit
@@ -12,7 +8,6 @@ from fraud_triage.config import (
     BOOTSTRAP_SAMPLES,
     COST_RATIO,
     FEATURES,
-    MODELS_DIR,
     RANDOM_SPLITS,
     SEED,
     TARGET,
@@ -24,20 +19,9 @@ from fraud_triage.metrics import (
     ranking_metrics,
     threshold_metrics,
 )
-from fraud_triage.models import NeuralNetwork, TwoFeatureRule, build_logreg, import_keras
+from fraud_triage.models import NeuralNetwork, TwoFeatureRule, build_logreg
+from fraud_triage.predict import load_models
 from fraud_triage.train import write_json
-
-
-def load_models(folder: Path = MODELS_DIR) -> tuple[dict, dict]:
-    """Load the saved models and their metadata."""
-    metadata = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
-    rule = TwoFeatureRule()
-    rule.high_risk_, rule.rates_ = metadata["rule"]["high_risk"], metadata["rule"]["fraud_rates"]
-    network = NeuralNetwork(metadata["features"], epochs=metadata["epochs"])
-    network.preprocessor_ = joblib.load(folder / "network_preprocessor.joblib")
-    network.network_ = import_keras().models.load_model(folder / "network.keras")
-    models = {"rule": rule, "logreg": joblib.load(folder / "logreg.joblib"), "network": network}
-    return models, metadata
 
 
 def course_reference(train: pd.DataFrame, test: pd.DataFrame) -> dict:
@@ -83,6 +67,19 @@ def split_sensitivity(train: pd.DataFrame, test: pd.DataFrame, fixed: dict[str, 
     }
 
 
+def high_risk_hobbies(train: pd.DataFrame, test: pd.DataFrame, hobbies: list[str]) -> dict:
+    """Fraud rate of the high-risk hobbies on each side of the fixed split."""
+    parts = {"train": train, "test": test}
+    fraud = {
+        name: part.loc[part["insured_hobbies"].isin(hobbies), TARGET]
+        for name, part in parts.items()
+    }
+    return {
+        "hobbies": hobbies,
+        **{name: {"claims": len(y), "fraud_rate": float(y.mean())} for name, y in fraud.items()},
+    }
+
+
 def run_evaluation(train: pd.DataFrame, test: pd.DataFrame) -> dict:
     """Evaluate the saved models with bootstrap intervals and write the results."""
     models, metadata = load_models()
@@ -124,6 +121,9 @@ def run_evaluation(train: pd.DataFrame, test: pd.DataFrame) -> dict:
         "models": results,
         "differences": differences,
         "course_reference": course_reference(train, test),
+        "high_risk_hobbies": high_risk_hobbies(
+            train, test, metadata["rule"]["high_risk"]["insured_hobbies"]
+        ),
         "split_sensitivity": split_sensitivity(
             train, test, {name: results[name]["pr_auc"]["value"] for name in ("rule", "logreg")}
         ),

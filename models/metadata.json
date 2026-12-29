@@ -13,11 +13,6 @@
   ],
   "epochs": 35,
   "cost_ratio": 5,
-  "thresholds": {
-    "rule": 0.34,
-    "logreg": 0.24,
-    "network": 0.12
-  },
   "rule": {
     "high_risk": {
       "incident_severity": [
@@ -32,5 +27,258 @@
       0.0397,
       0.6531
     ]
+  },
+  "thresholds": {
+    "rule": 0.34,
+    "logreg": 0.24,
+    "network": 0.12
+  },
+  "near_margins": {
+    "logreg": 0.07,
+    "network": 0.07
+  },
+  "input_options": {
+    "Multi-vehicle Collision": {
+      "incident_severity": [
+        "Major Damage",
+        "Minor Damage",
+        "Total Loss"
+      ],
+      "insured_hobbies": [
+        "base-jumping",
+        "basketball",
+        "board-games",
+        "bungie-jumping",
+        "camping",
+        "chess",
+        "cross-fit",
+        "dancing",
+        "exercise",
+        "golf",
+        "hiking",
+        "kayaking",
+        "movies",
+        "paintball",
+        "polo",
+        "reading",
+        "skydiving",
+        "sleeping",
+        "video-games",
+        "yachting"
+      ],
+      "collision_type": [
+        "Front Collision",
+        "Rear Collision",
+        "Side Collision"
+      ],
+      "property_damage": [
+        "NO",
+        "Unknown",
+        "YES"
+      ],
+      "police_report_available": [
+        "NO",
+        "Unknown",
+        "YES"
+      ],
+      "witnesses": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "bodily_injuries": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "number_of_vehicles_involved": [
+        2.0,
+        3.0,
+        4.0
+      ],
+      "total_claim_amount": [
+        18000.0,
+        114920.0
+      ]
+    },
+    "Parked Car": {
+      "incident_severity": [
+        "Minor Damage",
+        "Trivial Damage"
+      ],
+      "insured_hobbies": [
+        "base-jumping",
+        "board-games",
+        "bungie-jumping",
+        "camping",
+        "chess",
+        "dancing",
+        "exercise",
+        "golf",
+        "hiking",
+        "kayaking",
+        "movies",
+        "paintball",
+        "polo",
+        "reading",
+        "skydiving",
+        "sleeping",
+        "video-games",
+        "yachting"
+      ],
+      "collision_type": [
+        "Unknown"
+      ],
+      "property_damage": [
+        "NO",
+        "Unknown",
+        "YES"
+      ],
+      "police_report_available": [
+        "NO",
+        "Unknown",
+        "YES"
+      ],
+      "witnesses": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "bodily_injuries": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "number_of_vehicles_involved": [
+        1.0
+      ],
+      "total_claim_amount": [
+        1920.0,
+        10790.0
+      ]
+    },
+    "Single Vehicle Collision": {
+      "incident_severity": [
+        "Major Damage",
+        "Minor Damage",
+        "Total Loss"
+      ],
+      "insured_hobbies": [
+        "base-jumping",
+        "basketball",
+        "board-games",
+        "bungie-jumping",
+        "camping",
+        "chess",
+        "cross-fit",
+        "dancing",
+        "exercise",
+        "golf",
+        "hiking",
+        "kayaking",
+        "movies",
+        "paintball",
+        "polo",
+        "reading",
+        "skydiving",
+        "sleeping",
+        "video-games",
+        "yachting"
+      ],
+      "collision_type": [
+        "Front Collision",
+        "Rear Collision",
+        "Side Collision"
+      ],
+      "property_damage": [
+        "NO",
+        "Unknown",
+        "YES"
+      ],
+      "police_report_available": [
+        "NO",
+        "Unknown",
+        "YES"
+      ],
+      "witnesses": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "bodily_injuries": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "number_of_vehicles_involved": [
+        1.0
+      ],
+      "total_claim_amount": [
+        30100.0,
+        112320.0
+      ]
+    },
+    "Vehicle Theft": {
+      "incident_severity": [
+        "Minor Damage",
+        "Trivial Damage"
+      ],
+      "insured_hobbies": [
+        "base-jumping",
+        "basketball",
+        "board-games",
+        "bungie-jumping",
+        "camping",
+        "chess",
+        "cross-fit",
+        "dancing",
+        "exercise",
+        "golf",
+        "hiking",
+        "kayaking",
+        "movies",
+        "paintball",
+        "polo",
+        "reading",
+        "skydiving",
+        "sleeping",
+        "video-games",
+        "yachting"
+      ],
+      "collision_type": [
+        "Unknown"
+      ],
+      "property_damage": [
+        "NO",
+        "Unknown",
+        "YES"
+      ],
+      "police_report_available": [
+        "NO",
+        "Unknown",
+        "YES"
+      ],
+      "witnesses": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "bodily_injuries": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "number_of_vehicles_involved": [
+        1.0
+      ],
+      "total_claim_amount": [
+        2250.0,
+        9100.0
+      ]
+    }
   }
 }

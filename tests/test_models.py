@@ -3,9 +3,9 @@ import pytest
 
 from fraud_triage.config import FEATURES, TARGET
 from fraud_triage.data import load_claims, split_claims
-from fraud_triage.evaluate import load_models
 from fraud_triage.metrics import pick_threshold, threshold_metrics
 from fraud_triage.models import TwoFeatureRule, build_logreg
+from fraud_triage.predict import load_models
 from fraud_triage.train import fit_final_models, save_models
 from fraud_triage.validation import cross_validate, score_folds
 
@@ -58,7 +58,7 @@ def test_threshold_moves_with_the_cost_of_missing_fraud():
 def test_saved_models_give_the_same_predictions(split, tmp_path):
     train, test = split
     models = fit_final_models(train)
-    save_models(models, dict.fromkeys(models, 0.2), tmp_path)
+    save_models(models, {"thresholds": dict.fromkeys(models, 0.2)}, tmp_path)
     loaded, metadata = load_models(tmp_path)
 
     assert metadata["thresholds"]["network"] == 0.2
